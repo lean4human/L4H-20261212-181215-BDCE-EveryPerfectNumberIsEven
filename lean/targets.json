@@ -31,8 +31,8 @@
         "locator": "Introduction to Arithmetic, Book I, Chapter XVI, pages 209–210 of D’Ooge’s 1926 translation. The existence question is restated in Ochem and Rao, Section 1, page 1869.",
         "path": "README.md",
         "prior_credit": "Nicomachus recorded the assertion that perfect numbers are always even. Descartes discussed the possibility of an odd perfect number in 1638. Ochem and Rao proved necessary lower bounds on the size and number of prime factors of a hypothetical odd perfect number.",
-        "revision": "290e21641c4921b6db577717578e6d7596c9d15b",
-        "sha256": "d7d55201f484155c2ba87e82089296f20133cfd2509eb5658e19c0ee1bebba5c"
+        "revision": "5ce26e0cb2c2b0ba9eb0cac5e59a3cae2a4bf08c",
+        "sha256": "6afa76bd253ed3a3a53044ce15a8b41d4f261bdf589acb85f0b825b686fe8c88"
       },
       "state": "preparing",
       "target_digest": "7c5140c78c999987734f6eb03d240c813ef7447ef74fb71319088dcdd4d02ac7"
