@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A positive integer $n$ is perfect if the sum of all its positive divisors smaller than $n$ is $n$.\n\n$$\\sum_{\\substack{d\\mid n\\\\1\\le d<n}} d = n.$$",
+      "id": "en-perfect-number",
+      "lean_fragment": "∀ n : ℕ, Nat.Perfect n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "正整数 $n$ 若等于其所有小于 $n$ 的正因子之和，就称为完全数。\n\n$$\\sum_{\\substack{d\\mid n\\\\1\\le d<n}} d = n.$$",
+      "id": "zh-perfect-number",
+      "lean_fragment": "∀ n : ℕ, Nat.Perfect n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does an odd perfect number exist? The conjecture states that every perfect number is even.",
+      "id": "en-parity-question",
+      "lean_fragment": "∀ n : ℕ, Nat.Perfect n → Even n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "是否存在奇完全数？猜想断言，每个完全数都是偶数。",
+      "id": "zh-parity-question",
+      "lean_fragment": "∀ n : ℕ, Nat.Perfect n → Even n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5ce26e0cb2c2b0ba9eb0cac5e59a3cae2a4bf08c",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes the unrestricted parity conjecture for positive integers in Lean. A proof rules out every odd perfect number, and a disproof establishes that one exists.",
+      "credit": "Nicomachus of Gerasa recorded the assertion that every perfect number is even. Descartes considered the possibility of an odd perfect number in his 1638 letter to Mersenne. Pascal Ochem and Michaël Rao proved lower bounds on the size and number of prime factors of a hypothetical example. The Formal Conjectures authors recorded the parity conjecture in Lean.",
+      "motivation": "A perfect number equals the sum of its positive proper divisors. All known examples are even, and the conjecture asks whether an odd example can exist.",
+      "statement": "Does an odd perfect number exist? The conjecture states that every perfect number is even.",
+      "title": "Odd Perfect Number Conjecture"
+    },
+    "zh": {
+      "contribution": "冻结目标用 Lean 表述适用于所有正整数的奇偶性猜想。证明目标即可排除所有奇完全数，否证目标即可确立奇完全数的存在。",
+      "credit": "格拉萨的尼科马库斯记载了完全数总为偶数的断言。笛卡尔在一六三八年致梅森的信中讨论了奇完全数存在的可能性。帕斯卡尔·奥谢姆和米夏埃尔·拉奥证明了假想奇完全数的大小及其素因子个数的下界。Formal Conjectures 的作者用 Lean 写出了这一奇偶性猜想。",
+      "motivation": "完全数等于它的所有正真因子之和。已知的完全数都是偶数，这个猜想追问是否可能有奇完全数。",
+      "statement": "是否存在奇完全数？猜想断言，每个完全数都是偶数。",
+      "title": "奇完全数猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-181215-BDCE-EveryPerfectNumberIsEven",
+  "review_scope": {
+    "boundary_cases": "The proper-divisor interval is empty at zero and one. Positivity excludes zero despite the equality of its empty sum with zero, and the empty sum at one is zero, which differs from one. The strict upper bound excludes the number itself.",
+    "correspondence": {
+      "conclusion": "For every quantified number satisfying the hypothesis, the target asserts that this same number is even. Proving the target answers the existence question in the negative, and classically disproving it answers the question in the affirmative.",
+      "correspondence": "The two frozen translations agree on the definition, the question and the direction of the conjecture. The Lean body is the universally closed type of the fixed external odd_perfect_number_conjecture declaration after qualifying the name Perfect.",
+      "definitions": "The Mathlib predicate Nat.Perfect requires both positivity and equality with the finite sum of the positive divisors strictly below the input. Even expresses divisibility by two for a natural number.",
+      "hypotheses": "The implication assumes that the quantified natural number satisfies Nat.Perfect, which already includes positivity. Every positive perfect integer supplies such an input.",
+      "reviewer": "site-review-NL1KwEddC46K3c3Q-GcZQ0u5R_bmguHzKFMknTAtvIM",
+      "scope": "The target decides the full odd-perfect-number existence question over all positive integers, with unrestricted magnitude and factorization.",
+      "source_statement": "The manuscript records the universal assertion that every perfect number is even and asks the equivalent decision question of whether an odd perfect number exists. Nicomachus records the assertion in Book I, Chapter XVI, and Ochem and Rao explicitly ask the existence question in the first paragraph of Section 1."
+    },
+    "dependencies": "The frozen file imports Mathlib for its standard natural-number, proper-divisor and parity definitions. The fixed Formal Conjectures file supplies an independently comparable statement whose proof body is a placeholder. The target has the form of a closed proposition with all variables bound.",
+    "domains": "The binder ranges over the natural numbers, and Nat.Perfect restricts the relevant inputs to positive naturals. Positive naturals correspond bijectively to positive integers with the same divisors and parity. Each divisor in the frozen display is counted once.",
+    "nonvacuity": "The number six has proper divisors one, two and three, whose sum is six, and six is twice three. This example provides a genuine instance of the antecedent. Any odd perfect positive integer would be a counterexample to the universal implication.",
+    "preparer": "site-publication-5ce26e0cb2c2b0ba9eb0cac5e59a3cae2a4bf08c",
+    "reviewer": "site-review-NL1KwEddC46K3c3Q-GcZQ0u5R_bmguHzKFMknTAtvIM",
+    "source_sha256": "6afa76bd253ed3a3a53044ce15a8b41d4f261bdf589acb85f0b825b686fe8c88",
+    "target_digest": "7c5140c78c999987734f6eb03d240c813ef7447ef74fb71319088dcdd4d02ac7"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Nicomachus of Gerasa"
+    ],
+    "locator": "Introduction to Arithmetic, Book I, Chapter XVI, pages 209–210 of D’Ooge’s 1926 translation. The existence question is restated in Ochem and Rao, Section 1, page 1869.",
+    "path": "README.md",
+    "prior_credit": "Nicomachus recorded the assertion that perfect numbers are always even. Descartes discussed the possibility of an odd perfect number in 1638. Ochem and Rao proved necessary lower bounds on the size and number of prime factors of a hypothetical odd perfect number.",
+    "revision": "5ce26e0cb2c2b0ba9eb0cac5e59a3cae2a4bf08c",
+    "sha256": "6afa76bd253ed3a3a53044ce15a8b41d4f261bdf589acb85f0b825b686fe8c88"
+  },
+  "source_digest": "6afa76bd253ed3a3a53044ce15a8b41d4f261bdf589acb85f0b825b686fe8c88",
+  "sources": {
+    "README.md": {
+      "sha256": "6afa76bd253ed3a3a53044ce15a8b41d4f261bdf589acb85f0b825b686fe8c88"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∀ n : ℕ, Nat.Perfect n → Even n\n)\n",
+    "state": "preparing",
+    "target_digest": "7c5140c78c999987734f6eb03d240c813ef7447ef74fb71319088dcdd4d02ac7"
+  },
+  "target_id": "proposition"
+}

@@ -24,6 +24,30 @@
           "value": "用一个 Lean 命题刻画所有等于其正真因子之和的正整数的奇偶性。证明该命题可排除奇完全数，否证该命题可确立奇完全数的存在。"
         }
       },
+      "review": {
+        "boundary_cases": "The proper-divisor interval is empty at zero and one. Positivity excludes zero despite the equality of its empty sum with zero, and the empty sum at one is zero, which differs from one. The strict upper bound excludes the number itself.",
+        "correspondence": {
+          "conclusion": "For every quantified number satisfying the hypothesis, the target asserts that this same number is even. Proving the target answers the existence question in the negative, and classically disproving it answers the question in the affirmative.",
+          "correspondence": "The two frozen translations agree on the definition, the question and the direction of the conjecture. The Lean body is the universally closed type of the fixed external odd_perfect_number_conjecture declaration after qualifying the name Perfect.",
+          "definitions": "The Mathlib predicate Nat.Perfect requires both positivity and equality with the finite sum of the positive divisors strictly below the input. Even expresses divisibility by two for a natural number.",
+          "hypotheses": "The implication assumes that the quantified natural number satisfies Nat.Perfect, which already includes positivity. Every positive perfect integer supplies such an input.",
+          "reviewer": "site-review-NL1KwEddC46K3c3Q-GcZQ0u5R_bmguHzKFMknTAtvIM",
+          "scope": "The target decides the full odd-perfect-number existence question over all positive integers, with unrestricted magnitude and factorization.",
+          "source_statement": "The manuscript records the universal assertion that every perfect number is even and asks the equivalent decision question of whether an odd perfect number exists. Nicomachus records the assertion in Book I, Chapter XVI, and Ochem and Rao explicitly ask the existence question in the first paragraph of Section 1."
+        },
+        "dependencies": "The frozen file imports Mathlib for its standard natural-number, proper-divisor and parity definitions. The fixed Formal Conjectures file supplies an independently comparable statement whose proof body is a placeholder. The target has the form of a closed proposition with all variables bound.",
+        "domains": "The binder ranges over the natural numbers, and Nat.Perfect restricts the relevant inputs to positive naturals. Positive naturals correspond bijectively to positive integers with the same divisors and parity. Each divisor in the frozen display is counted once.",
+        "evidence": {
+          "audit_sha256": "ed2fedf27cead99bf8d2ac2ab42036c4fbee851840503de37ec48f8f402da2a1",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3c997726a81899228bf4e3d7b7c006cf3a62b679d697155fee840c3f3bcaa3f3"
+        },
+        "nonvacuity": "The number six has proper divisors one, two and three, whose sum is six, and six is twice three. This example provides a genuine instance of the antecedent. Any odd perfect positive integer would be a counterexample to the universal implication.",
+        "preparer": "site-publication-5ce26e0cb2c2b0ba9eb0cac5e59a3cae2a4bf08c",
+        "reviewer": "site-review-NL1KwEddC46K3c3Q-GcZQ0u5R_bmguHzKFMknTAtvIM",
+        "source_sha256": "6afa76bd253ed3a3a53044ce15a8b41d4f261bdf589acb85f0b825b686fe8c88",
+        "target_digest": "7c5140c78c999987734f6eb03d240c813ef7447ef74fb71319088dcdd4d02ac7"
+      },
       "source": {
         "authors": [
           "Nicomachus of Gerasa"
@@ -34,7 +58,7 @@
         "revision": "5ce26e0cb2c2b0ba9eb0cac5e59a3cae2a4bf08c",
         "sha256": "6afa76bd253ed3a3a53044ce15a8b41d4f261bdf589acb85f0b825b686fe8c88"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "7c5140c78c999987734f6eb03d240c813ef7447ef74fb71319088dcdd4d02ac7"
     }
   }
